@@ -31,7 +31,7 @@ import os
 from PIL import Image
 import qtawesome as qta  # See https://pictogrammers.com/library/mdi/
 import re
-from ris import Ris
+from .ris import Ris
 from shutil import copyfile
 
 from PyQt6 import QtGui, QtWidgets, QtCore

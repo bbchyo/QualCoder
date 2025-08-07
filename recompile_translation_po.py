@@ -9,9 +9,9 @@ import subprocess
 import polib
 
 project_root = os.path.dirname(os.path.abspath(__file__))
-lrelease_path = "C:\\Users\\kai\\anaconda3\\envs\\QualCOder\\Lib\\site-packages\\qt6_applications\\Qt\\bin\\lrelease.exe"
+# lrelease_path = "C:\\Users\\kai\\anaconda3\\envs\\QualCOder\\Lib\\site-packages\\qt6_applications\\Qt\\bin\\lrelease.exe"
 
-language_list = ['de', 'en', 'es', 'fr', 'it', 'pt']
+language_list = ['de', 'en', 'es', 'fr', 'it', 'pt', 'tr']
 
 # GETTEXT TRANSLATION
 
@@ -33,13 +33,13 @@ for i in range(len(po_files)):
     if os.path.exists(po_file):
         # Check if po-file has been updated and is newer than the corresponding mo-file
         if (os.path.exists(mo_file) == False) or (os.path.getmtime(po_file) > os.path.getmtime(mo_file)):
-            answer = input(f'Do you want to create/update "{mo_file}"? (y/n)')
-            if answer == 'y':
-                po = polib.pofile(po_file)
-                po.save_as_mofile(mo_file)
-                print(f"{mo_file} has been updated.")
-            else:
-                print(f'Skipping "{mo_file}".')
+            # answer = input(f'Do you want to create/update "{mo_file}"? (y/n)')
+            # if answer == 'y':
+            po = polib.pofile(po_file)
+            po.save_as_mofile(mo_file)
+            print(f"{mo_file} has been updated.")
+            # else:
+            #     print(f'Skipping "{mo_file}".')
 
 # Qt TRANSLATIONS
 
@@ -61,20 +61,23 @@ for i in range(len(ts_files)):
     if os.path.exists(ts_file):
         # Check if ts-file has been updated and is newer than the corresponding qm-file
         if (os.path.exists(qm_file) == False) or (os.path.getmtime(ts_file) > os.path.getmtime(qm_file)):
-            answer = input(f'Do you want to create/update "{qm_file}"? (y/n)')
-            if answer == 'y':
-                subprocess.run([lrelease_path, ts_file, "-qm", qm_file], check=True)
-                print(f"{qm_file} has been updated.")
-            else:
-                print(f'Skipping "{qm_file}".')
+            # answer = input(f'Do you want to create/update "{qm_file}"? (y/n)')
+            # if answer == 'y':
+            #     # subprocess.run([lrelease_path, ts_file, "-qm", qm_file], check=True)
+            print(f"Cannot update {qm_file}, lrelease tool not available.")
+            #     print(f"{qm_file} has been updated.")
+            # else:
+            #     print(f'Skipping "{qm_file}".')
 
 # update base_64_lang_helper.py
 
-answer = input(f'Do you want to update "base_64_lang_helper.py"? (y/n)')
-if answer == 'y':
-    os.chdir(os.path.join(project_root, "src", 'qualcoder', 'locale'))
-    cmd = os.path.join(project_root, "src", 'qualcoder', 'locale', 'create_lang_script_base64.py')
-    subprocess.call(cmd, shell=True)
-    print('Updated base_64_lang_helper.py')
+# answer = input(f'Do you want to update "base_64_lang_helper.py"? (y/n)')
+# if answer == 'y':
+os.chdir(os.path.join(project_root, "src", 'qualcoder', 'locale'))
+cmd = os.path.join(project_root, "src", 'qualcoder', 'locale', 'create_lang_script_base64.py')
+# Using python executable to run the script
+import sys
+subprocess.call([sys.executable, cmd])
+print('Updated base_64_lang_helper.py')
     
 print("Finished")

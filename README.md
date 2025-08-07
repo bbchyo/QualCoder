@@ -10,6 +10,18 @@ Instructions and other information are available here: https://qualcoder.wordpre
 
 It is best to download the Current Release from the Releases page: https://github.com/ccbogel/QualCoder/releases
 
+---
+### Türkçe
+
+QualCoder, Python ile yazılmış bir nitel veri analizi uygulamasıdır.
+
+Metin dosyaları manuel olarak yazılabilir veya txt, odt, docx, html, htm, md, epub ve PDF dosyalarından yüklenebilir. Kodlama için resimler, video ve ses de içe aktarılabilir. Kodlar metin, resim ve a/v seçimlerine atanabilir ve hiyerarşik bir şekilde kategoriler halinde gruplandırılabilir. Görsel kodlama grafikleri, kodlayıcı karşılaştırmaları ve kodlama frekansları dahil olmak üzere çeşitli rapor türleri üretilebilir. Verilerinizi keşfetmek ve sonuçları analiz etmek için OpenAI'nin GPT-4 gibi yapay zeka modelleri kullanılabilir.
+
+**Türkçe Dil Desteği Katkısı:**
+Arş. Gör. Hakkı Halil Babacan
+İletişim: hakki.babacan@erzincan.edu.tr
+---
+
 If you like QualCoder please buy me a coffee ...
 
 <a href="https://www.buymeacoffee.com/ccbogelB" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/default-orange.png" alt="Buy Me A Coffee" height="41" width="174"></a>

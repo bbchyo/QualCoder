@@ -58,6 +58,7 @@ TRANSLATIONS    = app_de.ts \
 		  app_ja.ts \
                   app_pt.ts \
 		  app_sv.ts \
+		  app_tr.ts \
 		  app_zh.ts
 CODECFORTR      = ISO-8859-5
 
